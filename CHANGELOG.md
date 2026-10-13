@@ -1,8 +1,18 @@
 # News
 
-## Unreleased
+## v1.3.9 - dev
 
-- Add `heterodyne` measurement interface for Gaussian states. Heterodyne measurement simultaneously measures both quadratures of one or more modes.
+- Add stellar state interface.
+
+## v1.3.8 - 2026-08-04
+
+- Normalize indexed operations to `apply!(state, indices, operation)` and support
+  indexed Gaussian channels. The former `apply!(state, operation, indices)` form
+  for Gaussian unitaries is deprecated but remains available for compatibility.
+
+## v1.3.7 - 2026-06-06
+
+- Add indexed application of a Gaussian unitary to selected modes of a state.
 
 ## v1.3.6 - 2026-03-19
 
