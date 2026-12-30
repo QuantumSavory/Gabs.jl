@@ -1,7 +1,8 @@
 # News
 
-## v1.3.9 - dev
+## v1.4.0 - dev
 
+- Require Julia 1.10 or later.
 - Add stellar state interface.
 
 ## v1.3.8 - 2026-08-04
