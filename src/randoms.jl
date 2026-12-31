@@ -161,7 +161,9 @@ end
 """
     randsymplectic([T=Matrix{Float64},] basis::SymplecticBasis, passive=false, rng=Random.default_rng())
 
-Calculate a random symplectic matrix in symplectic representation defined by `basis`.
+Generate a random symplectic matrix in the given `basis`. Unless `passive = true`,
+each mode scales its quadratures by `u` and `1/u`. The scale `u` is uniform on
+`[2 * eps(Float64)^(1/8), 1)` to limit roundoff in pure-state covariances.
 """
 function randsymplectic(::Type{T}, basis::SymplecticBasis{N}; passive = false, rng::AbstractRNG = Random.default_rng()) where {T, N<:Int}
     symp = randsymplectic(rng, basis; passive = passive)
@@ -173,6 +175,20 @@ function randsymplectic(rng::AbstractRNG, ::Type{T}, basis::SymplecticBasis{N}; 
 end
 randsymplectic(basis::SymplecticBasis{N}; passive = false, rng::AbstractRNG = Random.default_rng()) where {N<:Int} = _randsymplectic(rng, basis, passive = passive)
 randsymplectic(rng::AbstractRNG, basis::SymplecticBasis{N}; passive = false) where {N<:Int} = _randsymplectic(rng, basis, passive = passive)
+
+function _rand_squeeze_scales(rng, nmodes)
+    scales = rand(rng, nmodes)
+    # For the smallest scale u, κ₂(S*S') = u^(-4). The factor of two
+    # gives eps * κ₂ ≤ sqrt(eps) / 16, leaving room for eigensolver error.
+    minscale = 2 * eps(eltype(scales))^(1/8)
+    for i in eachindex(scales)
+        while scales[i] < minscale
+            scales[i] = rand(rng)
+        end
+    end
+    return scales
+end
+
 function _randsymplectic(rng::AbstractRNG, basis::QuadPairBasis{N}; passive = false) where {N<:Int}
     nmodes = basis.nmodes
     # generate random orthogonal symplectic matrix
@@ -183,10 +199,10 @@ function _randsymplectic(rng::AbstractRNG, basis::QuadPairBasis{N}; passive = fa
     # instead generate random active symplectic matrix
     O′ = _rand_orthogonal_symplectic(rng, basis)
     # direct sum of symplectic matrices for single-mode squeeze transformations
-    rs = rand(rng, nmodes)
+    scales = _rand_squeeze_scales(rng, nmodes)
     squeezes = zeros(2*nmodes, 2*nmodes)
     @inbounds for i in Base.OneTo(nmodes)
-        val = rs[i]
+        val = scales[i]
         squeezes[2*i-1, 2*i-1] = val
         squeezes[2*i, 2*i] = 1/val
     end
@@ -202,10 +218,10 @@ function _randsymplectic(rng::AbstractRNG, basis::QuadBlockBasis{N}; passive = f
     # instead generate random active symplectic matrix
     O′ = _rand_orthogonal_symplectic(rng, basis)
     # direct sum of symplectic matrices for single-mode squeeze transformations
-    rs = rand(rng, nmodes)
+    scales = _rand_squeeze_scales(rng, nmodes)
     squeezes = zeros(2*nmodes, 2*nmodes)
     @inbounds for i in Base.OneTo(nmodes)
-        val = rs[i]
+        val = scales[i]
         squeezes[i, i] = val
         squeezes[i+nmodes, i+nmodes] = 1/val
     end

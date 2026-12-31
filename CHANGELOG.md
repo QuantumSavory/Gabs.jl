@@ -4,6 +4,8 @@
 
 - Require Julia 1.10 or later.
 - Add stellar state interface.
+- Redraw very small quadrature scales in `randsymplectic` to avoid ill-conditioned
+  covariances in random Gaussian states.
 
 ## v1.3.8 - 2026-08-04
 

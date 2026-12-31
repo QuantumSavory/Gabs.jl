@@ -1,6 +1,7 @@
 @testitem "Stellar states" begin
     using Gabs
     using LinearAlgebra
+    using StableRNGs
 
     nmodes = rand(1:5)
     qpairbasis = QuadPairBasis(nmodes)
@@ -62,6 +63,17 @@
     end
 
     @testset "gaussian conversion" begin
+        for Basis in (QuadPairBasis, QuadBlockBasis)
+            # This seed used to produce a covariance with condition number 6e14.
+            st = randstate(StableRNG(46), Basis(1), pure = true)
+            @test GaussianState(StellarState(st)) ≈ st
+
+            # Keep strong squeezing just above the cutoff.
+            st = randstate(StableRNG(5841), Basis(2), pure = true)
+            @test 0.02 < sqrt(eigmin(Symmetric(st.covar))) < 0.03
+            @test GaussianState(StellarState(st)) ≈ st
+        end
+
         for basis in [qpairbasis, qblockbasis]
             st = randstate(basis, pure = true)
             x = StellarState(st)
