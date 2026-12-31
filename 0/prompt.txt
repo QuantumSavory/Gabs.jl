@@ -1,0 +1,7 @@
+QuantumSavory/Gabs.jl — A random state expected to be pure sometimes fails StellarState’s symplectic check on different Julia versions. Capture a failing seed and covariance from test/test_stellar.jl. Measure the residual and conditioning to distinguish an invalid fixture from numerical error. Follow QuantumSavory.jl and QuantumClifford.jl’s small, reproducible test style. Fix the demonstrated cause, retain a regression case and check repeated draws before relaxing any tolerance.
+
+Recheck CI first. Follow AGENTS.md and use your own worktree. Store the transcript in Entire using approved hooks. Keep secrets out.
+
+https://github.com/QuantumSavory/Gabs.jl/actions/runs/52780600803/job/163368214198
+
+This is one of several parallel CI tasks. Use a unique worktree for edits and check for existing fixes or PRs. Keep local Julia precompilation and test concurrency low, preferably one precompile task and two threads per process. Stagger heavy runs if the host is busy. A tracked Buildkite config contains a plaintext token. Do not print it, that config or unredacted diffs of it. The credential task is separate.

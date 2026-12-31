@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MB4XK2WCDG2FP0EG1XPFBVKA",
+  "session_id": "01a2c98b-87ab-7230-a76a-223a28e0476d",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-31T02:06:47.513927076Z",
+  "branch": "Krastanov/codex/stellar-purity",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "src/randoms.jl",
+    "test/test_stellar.jl"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "a749ff54f6a0",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 6013,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 522550,
+    "output_tokens": 1535,
+    "api_call_count": 7
+  },
+  "session_token_usage": {
+    "input_tokens": 78909,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1950341,
+    "output_tokens": 9539,
+    "api_call_count": 39
+  },
+  "redaction": {
+    "replacements": 23,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 23,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
