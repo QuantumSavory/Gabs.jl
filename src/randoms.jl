@@ -161,7 +161,9 @@ end
 """
     randsymplectic([T=Matrix{Float64},] basis::SymplecticBasis, passive=false, rng=Random.default_rng())
 
-Calculate a random symplectic matrix in symplectic representation defined by `basis`.
+Generate a random symplectic matrix in the given `basis`. Unless `passive = true`,
+sample each mode's squeezing amplitude uniformly from `[0, 1)` to keep the
+resulting covariance well conditioned.
 """
 function randsymplectic(::Type{T}, basis::SymplecticBasis{N}; passive = false, rng::AbstractRNG = Random.default_rng()) where {T, N<:Int}
     symp = randsymplectic(rng, basis; passive = passive)
@@ -186,7 +188,7 @@ function _randsymplectic(rng::AbstractRNG, basis::QuadPairBasis{N}; passive = fa
     rs = rand(rng, nmodes)
     squeezes = zeros(2*nmodes, 2*nmodes)
     @inbounds for i in Base.OneTo(nmodes)
-        val = rs[i]
+        val = exp(-rs[i])
         squeezes[2*i-1, 2*i-1] = val
         squeezes[2*i, 2*i] = 1/val
     end
@@ -205,7 +207,7 @@ function _randsymplectic(rng::AbstractRNG, basis::QuadBlockBasis{N}; passive = f
     rs = rand(rng, nmodes)
     squeezes = zeros(2*nmodes, 2*nmodes)
     @inbounds for i in Base.OneTo(nmodes)
-        val = rs[i]
+        val = exp(-rs[i])
         squeezes[i, i] = val
         squeezes[i+nmodes, i+nmodes] = 1/val
     end
