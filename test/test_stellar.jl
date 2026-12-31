@@ -63,9 +63,14 @@
     end
 
     @testset "gaussian conversion" begin
-        # This seed used to produce a covariance with condition number 6e14.
-        for basis in (QuadPairBasis(1), QuadBlockBasis(1))
-            st = randstate(StableRNG(46), basis, pure = true)
+        for Basis in (QuadPairBasis, QuadBlockBasis)
+            # This seed used to produce a covariance with condition number 6e14.
+            st = randstate(StableRNG(46), Basis(1), pure = true)
+            @test GaussianState(StellarState(st)) ≈ st
+
+            # Keep strong squeezing just above the cutoff.
+            st = randstate(StableRNG(5841), Basis(2), pure = true)
+            @test 0.02 < sqrt(eigmin(Symmetric(st.covar))) < 0.03
             @test GaussianState(StellarState(st)) ≈ st
         end
 
