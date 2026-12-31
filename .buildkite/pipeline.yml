@@ -1,6 +1,8 @@
 env:
-  CODECOV_TOKEN: c078b8d5-ad2b-4c0d-a5c7-ac8266f699bc
   JULIA_NUM_THREADS: auto
+
+secrets:
+  - CODECOV_TOKEN
 
 steps:
   - label: "General Tests"
