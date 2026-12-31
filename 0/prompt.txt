@@ -1,0 +1,1 @@
+Can we make things stable without removing the physical interpretation (e.g. by some form of truncation based on `eps(eltype(T))` )
